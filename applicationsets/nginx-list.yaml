@@ -18,6 +18,8 @@ spec:
             replicas: "2"
           - env: prod
             replicas: "3"
+          - env: staging
+            replicas: "2"
 
   template:
     metadata:
