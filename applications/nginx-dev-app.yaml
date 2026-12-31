@@ -9,7 +9,7 @@ spec:
   source:
     repoURL: https://github.com/DexterWard/argocd.git
     targetRevision: main
-    path: ../kustomize/overlays/dev
+    path: kustomize/overlays/dev
 
   destination:
     server: https://kubernetes.default.svc
