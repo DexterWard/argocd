@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: first-app
+  name: first-app
+  namespace: default
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: first-app
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: first-app
+    spec:
+      containers:
+      - image: nginx:alpine
+        name: nginx
+        ports:
+          - containerPort: 80
+        resources: {}
+status: {}
