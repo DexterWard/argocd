@@ -23,5 +23,6 @@ spec:
             - -c
             - |
               echo "Starting database migration..."
-              sleep 10
-              echo "Database migration completed."
+              sleep 5
+              echo "Migration failed!"
+              exit 1
