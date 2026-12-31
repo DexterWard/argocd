@@ -6,7 +6,7 @@ metadata:
   name: first-app
   namespace: default
 spec:
-  replicas: 2
+  replicas: 4
   selector:
     matchLabels:
       app: first-app
