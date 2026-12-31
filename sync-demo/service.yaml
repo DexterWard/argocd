@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sync-demo
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: sync-demo
+
+  ports:
+    - port: 80
+      targetPort: 80

@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sync-demo
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: sync-demo
+
+  template:
+    metadata:
+      labels:
+        app: sync-demo
+
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+
+          ports:
+            - containerPort: 80
+
+          envFrom:
+            - configMapRef:
+                name: sync-demo-config
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 5
