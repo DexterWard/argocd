@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: nginx-git
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - git:
+        repoURL: https://github.com/DexterWard/argocd.git
+        revision: main
+        directories:
+          - path: kustomize/overlays/*
+
+  template:
+    metadata:
+      name: 'nginx-git-{{.path.basename}}'
+
+    spec:
+      project: default
+
+      source:
+        repoURL: https://github.com/DexterWard/argocd.git
+        targetRevision: main
+        path: '{{.path.path}}'
+
+        kustomize:
+          namespace: 'git-{{.path.basename}}'
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'git-{{.path.basename}}'
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
