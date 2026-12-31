@@ -12,5 +12,6 @@ spec:
     targetPort: 80
   selector:
     app: first-app
+  type: ClusterIP
 status:
   loadBalancer: {}
